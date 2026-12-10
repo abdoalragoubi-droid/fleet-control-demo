@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101316"><meta name="description" content="نظام تجريبي لإدارة أسطول الشاحنات والرحلات والفحوصات">
+<link rel="manifest" href="manifest.webmanifest">
+<title>إدارة الأسطول | النسخة التجريبية</title>
+<style>
+:root{--bg:#101316;--panel:#191f24;--panel2:#20282e;--gold:#d6b36a;--text:#f3f2ed;--muted:#a9b1b7;--line:#344049;--red:#e17c75;--green:#8bc6a2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}header{position:sticky;top:0;background:#101316ee;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line);padding:14px 16px}.brand{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand b{font-size:18px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.gold{color:var(--gold)}main{max-width:980px;margin:auto;padding:16px 14px 90px}.tabs{display:flex;gap:7px;overflow:auto;padding:12px 0}.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;padding:9px 14px}.tabs button.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:700}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}.metric{font-size:25px;font-weight:750;margin-top:6px}.muted{color:var(--muted);font-size:12px}.section-title{font-size:17px;margin:18px 0 10px}.truck{display:flex;align-items:center;justify-content:space-between;gap:10px}.truck strong{display:block}.truck small{color:var(--muted)}button,.btn{cursor:pointer;border:0;border-radius:11px;padding:11px 13px;background:var(--gold);color:#171717;font-weight:700;font-size:14px}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.danger{background:#4b2928;color:#ffd8d4}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.field{margin:10px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#11171b;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;font:inherit}.field textarea{min-height:75px}.check{display:flex;align-items:center;gap:8px;margin:9px 0;font-size:14px}.check input{accent-color:var(--gold);width:18px;height:18px}.hidden{display:none!important}.pill{border:1px solid var(--line);border-radius:20px;padding:4px 8px;color:var(--gold);font-size:11px}.list-item{padding:11px 0;border-bottom:1px solid var(--line)}.list-item:last-child{border:0}.notice{border:1px solid #75613b;background:#30291d;color:#f4dfb5;border-radius:12px;padding:11px;font-size:12px;line-height:1.7}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:125px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#101316ee;border-top:1px solid var(--line);padding:9px 14px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:4}.bottom button{width:min(950px,100%)}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--gold)}.empty{padding:22px;text-align:center;color:var(--muted)}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style></head>
+<body>
+<header><div class="brand"><div><b>FLEET <span class="gold">CONTROL</span></b><small>إدارة الأسطول والرحلات الدولية · نسخة تجريبية</small></div><span class="pill" id="syncState">محلي</span></div></header>
+<main>
+<div class="tabs" id="tabs">
+<button class="active" data-page="home">الرئيسية</button><button data-page="trucks">الشاحنات</button><button data-page="trips">الرحلات والحسابات</button><button data-page="checks">الفحص الفني</button><button data-page="mydues">مستحقاتي</button><button data-page="settings">الإعدادات والنسخ</button>
+</div>
+<section id="home" class="page">
+<div class="notice">هذه نسخة تجريبية ببيانات فارغة. أدخل البيانات الحقيقية قبل اعتماد أي كشف مالي. احفظ نسخة احتياطية بانتظام، ولا تعتمد على الهاتف وحده لحفظ المستندات.</div>
+<h2 class="section-title">ملخص التشغيل</h2>
+<div class="grid">
+<div class="card"><span class="muted">عدد الشاحنات</span><div class="metric" id="mTrucks">8</div></div>
+<div class="card"><span class="muted">الرحلات المسجلة</span><div class="metric" id="mTrips">0</div></div>
+<div class="card"><span class="muted">صافي أرباح الرحلات</span><div class="metric" id="mProfit">0</div><small class="muted">دينار ليبي</small></div>
+<div class="card"><span class="muted">مستحقات المشرف</span><div class="metric" id="mDues">0</div><small class="muted">راتب + مكافآت + مستردات</small></div>
+</div>
+<h2 class="section-title">الوصول السريع</h2><div class="grid">
+<button onclick="showPage('trips')">＋ تسجيل رحلة</button><button class="secondary" onclick="showPage('checks')">＋ فحص شاحنة</button>
+<button class="secondary" onclick="showPage('trucks')">إدارة الشاحنات</button><button class="secondary" onclick="showPage('mydues')">تسجيل مكافأة</button>
+</div>
+<h2 class="section-title">آخر النشاطات</h2><div class="card" id="recent"><div class="empty">لا توجد سجلات بعد.</div></div>
+</section>
+<section id="trucks" class="page hidden">
+<div class="row"><h2 class="section-title" style="flex:2">سجل الشاحنات</h2><button onclick="addTruck()">＋ شاحنة</button></div>
+<div id="truckList"></div>
+</section>
+<section id="trips" class="page hidden">
+<h2 class="section-title">تسجيل رحلة / تسكير حساب</h2>
+<div class="card">
+<div class="field"><label>الشاحنة</label><select id="tripTruck"></select></div>
+<div class="field"><label>اسم السائق</label><input id="tripDriver" placeholder="اسم السائق"></div>
+<div class="row"><div class="field"><label>تاريخ الرحلة</label><input id="tripDate" type="date"></div><div class="field"><label>رقم الرحلة</label><input id="tripNo" placeholder="يُنشأ تلقائياً إن تركته فارغاً"></div></div>
+<div class="field"><label>الحمولة / نوع البضاعة</label><input id="cargo" placeholder="أسمنت / وقود / بضائع مرافقة"></div>
+<div class="row"><div class="field"><label>إيراد البيع (د.ل)</label><input id="revenue" type="number" step=".01" value="0"></div><div class="field"><label>تكلفة شراء البضاعة (د.ل)</label><input id="goodsCost" type="number" step=".01" value="0"></div></div>
+<div class="row"><div class="field"><label>مصاريف الطريق والحدود (د.ل)</label><input id="roadCost" type="number" step=".01" value="0"></div><div class="field"><label>فواتير ومصاريف أخرى (د.ل)</label><input id="otherCost" type="number" step=".01" value="0"></div></div>
+<div class="field"><label>ملاحظات / مرجع الفواتير</label><textarea id="tripNotes"></textarea></div>
+<div class="notice" id="tripCalc">صافي الربح: 0 د.ل · حصة السائق: 0 د.ل · المتبقي للشركة: 0 د.ل</div>
+<div class="actions"><button onclick="saveTrip()">حفظ الرحلة والحساب</button><button class="secondary" onclick="clearTrip()">تفريغ</button></div>
+</div><h2 class="section-title">سجل الرحلات</h2><div class="card" id="tripList"></div>
+</section>
+<section id="checks" class="page hidden">
+<h2 class="section-title">الفحص الفني للشاحنة</h2><div class="card">
+<div class="field"><label>الشاحنة</label><select id="checkTruck"></select></div>
+<div class="row"><div class="field"><label>نوع الفحص</label><select id="checkType"><option>قبل الخروج</option><option>عند العودة</option><option>فحص صيانة</option></select></div><div class="field"><label>اسم الفاحص / السائق</label><input id="checker"></div></div>
+<div class="field"><label>قراءة عداد الكيلومترات</label><input id="odometer" type="number"></div>
+<div id="checkItems"></div>
+<div class="field"><label>ملاحظات / عيوب مكتشفة</label><textarea id="checkNotes"></textarea></div>
+<div class="field"><label>صور الفحص أو العطل (الكاميرا / الملفات)</label><input id="checkPhotos" type="file" accept="image/*" capture="environment" multiple></div>
+<div class="notice">تُحفظ الصور محليًا ضمن سجل الفحص. عند المزامنة تُرسل إلى Google Drive عبر Apps Script إذا كان الاتصال مفعّلًا. تجنب تصوير مستندات شخصية غير لازمة.</div>
+<div class="actions"><button onclick="saveCheck()">حفظ الفحص</button></div>
+</div><div class="card" id="checkList"></div>
+</section>
+<section id="mydues" class="page hidden">
+<h2 class="section-title">كشف مستحقات مشرف التشغيل</h2>
+<div class="grid">
+<div class="card"><span class="muted">الراتب الشهري الأساسي</span><div class="metric">2,500</div><small class="muted">د.ل · قابل للتعديل من الإعدادات</small></div>
+<div class="card"><span class="muted">إجمالي الإضافات المسجلة</span><div class="metric" id="extraTotal">0</div><small class="muted">د.ل</small></div>
+</div>
+<div class="card">
+<div class="field"><label>نوع الاستحقاق</label><select id="dueType"><option>مكافأة طابور محطة الوقود</option><option>متابعة ورشة وصيانة</option><option>إحضار شاحنة متعطلة</option><option>استرداد مصاريف تنقل شخصية</option><option>مهمة تشغيلية أخرى</option></select></div>
+<div class="row"><div class="field"><label>المبلغ (د.ل)</label><input id="dueAmount" type="number" step=".01"></div><div class="field"><label>التاريخ</label><input id="dueDate" type="date"></div></div>
+<div class="field"><label>التفاصيل / رقم الإيصال</label><input id="dueNote"></div>
+<div class="actions"><button onclick="saveDue()">إضافة للكشف</button></div>
+</div><div class="card" id="dueList"></div>
+</section>
+<section id="settings" class="page hidden">
+<h2 class="section-title">الإعدادات والنسخ الاحتياطي</h2>
+<div class="card">
+<div class="field"><label>الراتب الشهري (د.ل)</label><input id="salarySetting" type="number" value="2500"></div>
+<div class="field"><label>نسبة السائق من صافي الربح</label><input id="driverShare" type="number" min="0" max="1" step=".01" value="0.3333333333"></div>
+<div class="field"><label>رابط Google Apps Script Web App</label><input id="gasUrl" placeholder="https://script.google.com/macros/s/.../exec"></div>
+<div class="actions"><button onclick="saveSettings()">حفظ الإعدادات</button><button class="secondary" onclick="syncNow()">مزامنة Google</button></div>
+</div>
+<div class="card"><h3>النسخ والتصدير</h3><div class="actions"><button onclick="exportJSON()">تصدير نسخة JSON</button><button class="secondary" onclick="exportCSV()">تصدير الرحلات CSV</button></div><div class="field"><label>استيراد نسخة JSON سابقة</label><input id="importFile" type="file" accept="application/json"></div><button class="secondary" onclick="importJSON()">استيراد النسخة</button></div>
+<div class="notice">تعمل النسخة دون اتصال بعد تحميلها أول مرة على استضافة HTTPS. بيانات التخزين المحلي مرتبطة بالمتصفح والجهاز؛ لا تمسح بيانات المتصفح قبل تصدير نسخة احتياطية. المزامنة إلى Google تحتاج نشر Apps Script ومنح الأذونات.</div>
+<div class="actions"><button class="danger" onclick="resetDemo()">إعادة ضبط البيانات التجريبية</button></div>
+</section>
+</main><div class="bottom"><button onclick="showPage('trips')">＋ رحلة جديدة</button></div>
+<script>
+const KEY='fleet_control_demo_v1';
+const defaults=()=>({trucks:Array.from({length:8},(_,i)=>({id:'T'+String(i+1).padStart(2,'0'),name:'الشاحنة '+(i+1),type:'',plate:'',driver:'',status:'متاحة',notes:''})),trips:[],checks:[],dues:[],settings:{salary:2500,share:1/3,gasUrl:''}});
+let db=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){return defaults()}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(db));render();updateSync('محلي · محفوظ')}
+function money(n){return (Number(n)||0).toLocaleString('ar-LY',{maximumFractionDigits:2})+' د.ل'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(p).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function updateSync(t){document.getElementById('syncState').textContent=t}
+function options(id){document.getElementById(id).innerHTML=db.trucks.map(t=>`<option value="${t.id}">${esc(t.name)} · ${esc(t.plate||'بدون لوحة')}</option>`).join('')}
+function render(){
+ document.getElementById('mTrucks').textContent=db.trucks.length;document.getElementById('mTrips').textContent=db.trips.length;
+ let prof=db.trips.reduce((s,t)=>s+t.profit,0),dues=db.dues.reduce((s,d)=>s+d.amount,0);
+ document.getElementById('mProfit').textContent=money(prof);document.getElementById('mDues').textContent=money(dues+Number(db.settings.salary||2500));
+ document.getElementById('truckList').innerHTML=db.trucks.map(t=>`<div class="card truck" id="truck-${esc(t.id)}"><div><strong>${esc(t.name)} <span class="pill">${esc(t.id)}</span></strong><small>${esc(t.type||'النوع غير محدد')} · ${esc(t.plate||'اللوحة غير محددة')}<br>السائق: ${esc(t.driver||'غير محدد')} · ${esc(t.status)}</small></div><button class="secondary" onclick="editTruck('${t.id}')">تعديل</button></div>`).join('');
+ options('tripTruck');options('checkTruck');
+ document.getElementById('tripList').innerHTML=db.trips.length?db.trips.slice().reverse().map(t=>`<div class="list-item"><b>${esc(t.no)} · ${esc(t.truckName)}</b><div class="muted">${esc(t.date)} · ${esc(t.driver)} · ${esc(t.cargo)}</div><div>صافي: <b>${money(t.profit)}</b> | السائق: ${money(t.driverShare)} | الشركة: ${money(t.companyShare)}</div></div>`).join(''):'<div class="empty">لا توجد رحلات مسجلة.</div>';
+ document.getElementById('dueList').innerHTML=db.dues.length?db.dues.slice().reverse().map(d=>`<div class="list-item"><b>${esc(d.type)} · ${money(d.amount)}</b><div class="muted">${esc(d.date)} · ${esc(d.note)}</div></div>`).join(''):'<div class="empty">لا توجد إضافات مسجلة.</div>';
+ document.getElementById('extraTotal').textContent=money(dues);
+ document.getElementById('checkList').innerHTML=db.checks.length?db.checks.slice().reverse().map(c=>`<div class="list-item"><b>${esc(c.truckName)} · ${esc(c.type)}</b><div class="muted">${esc(c.date)} · ${esc(c.checker)} · ${c.photoCount} صورة</div><div>${esc(c.notes)}</div></div>`).join(''):'<div class="empty">لا توجد فحوصات مسجلة.</div>';
+ document.getElementById('recent').innerHTML=db.trips.length?`آخر رحلة: ${esc(db.trips[db.trips.length-1].no)} · ${money(db.trips[db.trips.length-1].profit)}`:'<div class="empty">لا توجد سجلات بعد.</div>';
+ document.getElementById('salarySetting').value=db.settings.salary;document.getElementById('driverShare').value=db.settings.share;document.getElementById('gasUrl').value=db.settings.gasUrl||'';
+}
+function addTruck(){let n=db.trucks.length+1,id='T'+String(n).padStart(2,'0');db.trucks.push({id,name:'الشاحنة '+n,type:'',plate:'',driver:'',status:'متاحة',notes:''});persist()}
+function editTruck(id){let t=db.trucks.find(x=>x.id===id);let name=prompt('اسم / تعريف الشاحنة',t.name);if(name===null)return;let type=prompt('النوع',t.type)||'';let plate=prompt('رقم اللوحة',t.plate)||'';let driver=prompt('السائق الافتراضي',t.driver)||'';let status=prompt('الحالة (متاحة / في رحلة / صيانة)',t.status)||t.status;Object.assign(t,{name,type,plate,driver,status});persist()}
+function calcTrip(){let rev=+revenue.value||0,cost=(+goodsCost.value||0)+(+roadCost.value||0)+(+otherCost.value||0),p=rev-cost,s=Math.max(0,p*Number(db.settings.share||1/3));tripCalc.textContent=`صافي الربح: ${money(p)} · حصة السائق: ${money(s)} · المتبقي للشركة: ${money(p-s)}`}
+['revenue','goodsCost','roadCost','otherCost'].forEach(id=>document.getElementById(id).addEventListener('input',calcTrip));
+function saveTrip(){let truck=db.trucks.find(t=>t.id===tripTruck.value),rev=+revenue.value||0,cost=(+goodsCost.value||0)+(+roadCost.value||0)+(+otherCost.value||0),p=rev-cost,share=p>0?p*Number(db.settings.share):0;db.trips.push({no:tripNo.value||'TR-'+Date.now(),truckId:truck.id,truckName:truck.name,driver:tripDriver.value||truck.driver,date:tripDate.value||new Date().toISOString().slice(0,10),cargo:cargo.value,revenue:rev,goodsCost:+goodsCost.value||0,roadCost:+roadCost.value||0,otherCost:+otherCost.value||0,profit:p,driverShare:share,companyShare:p-share,notes:tripNotes.value});persist();clearTrip();alert('تم حفظ الرحلة والحساب التجريبي.')}
+function clearTrip(){['tripDriver','tripNo','cargo','tripNotes'].forEach(x=>document.getElementById(x).value='');['revenue','goodsCost','roadCost','otherCost'].forEach(x=>document.getElementById(x).value=0);calcTrip()}
+const checks=['الهيكل والشاسيه','الإطارات والعجلات','الزيوت والسوائل والتسريبات','الكهرباء والإنارة','الفرامل','المرايا والزجاج والمساحات','معدات السلامة وطفاية الحريق','الأوراق والتراخيص','النظافة والحمولة والتثبيت'];
+document.getElementById('checkItems').innerHTML=checks.map((x,i)=>`<label class="check"><input type="checkbox" id="ci${i}"> ${x} — سليم</label>`).join('');
+async function saveCheck(){let files=[...checkPhotos.files],photos=[];for(let f of files){if(f.size>2*1024*1024){alert('الصورة أكبر من 2MB؛ اختر صورًا أصغر.');return}photos.push({name:f.name,type:f.type,data:await toBase64(f)})}let t=db.trucks.find(x=>x.id===checkTruck.value);db.checks.push({id:'CK-'+Date.now(),truckId:t.id,truckName:t.name,type:checkType.value,checker:checker.value,date:new Date().toISOString(),odometer:odometer.value,items:checks.map((x,i)=>({item:x,ok:document.getElementById('ci'+i).checked})),notes:checkNotes.value,photos,photoCount:photos.length});persist();checkNotes.value='';checkPhotos.value='';alert('تم حفظ الفحص والصور على هذا الجهاز.')}
+function toBase64(file){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}
+function saveDue(){let a=+dueAmount.value;if(!a||a<0){alert('أدخل مبلغًا صحيحًا.');return}db.dues.push({type:dueType.value,amount:a,date:dueDate.value||new Date().toISOString().slice(0,10),note:dueNote.value});persist();dueAmount.value='';dueNote.value=''}
+function saveSettings(){db.settings={salary:+salarySetting.value||2500,share:Math.min(1,Math.max(0,+driverShare.value)),gasUrl:gasUrl.value.trim()};persist();alert('تم حفظ الإعدادات.')}
+function exportJSON(){download('fleet-backup-'+Date.now()+'.json',JSON.stringify(db,null,2),'application/json')}
+function exportCSV(){let rows=[['رقم الرحلة','التاريخ','الشاحنة','السائق','الحمولة','الإيراد','تكلفة البضاعة','مصاريف الطريق','مصاريف أخرى','صافي الربح','حصة السائق','حصة الشركة'],...db.trips.map(t=>[t.no,t.date,t.truckName,t.driver,t.cargo,t.revenue,t.goodsCost,t.roadCost,t.otherCost,t.profit,t.driverShare,t.companyShare])];let csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\n');download('trips.csv',csv,'text/csv;charset=utf-8')}
+function download(name,data,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function importJSON(){let f=importFile.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.trucks||!x.trips)throw 0;db=x;persist();alert('تم الاستيراد')}catch(e){alert('ملف غير صالح')}};r.readAsText(f)}
+async function syncNow(){let url=db.settings.gasUrl;if(!url){alert('أضف رابط Web App في الإعدادات أولاً.');return}updateSync('جارٍ الإرسال…');try{let payload={action:'sync',data:db};await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});updateSync('أُرسل الطلب');alert('أُرسل طلب المزامنة. تحقق من Google Sheets وDrive للتأكد من وصول البيانات؛ وضع no-cors لا يتيح قراءة تأكيد الاستجابة.')}catch(e){updateSync('تعذر الإرسال');alert('تعذر إرسال البيانات. تحقق من الاتصال والرابط والصلاحيات.')}}
+function resetDemo(){if(confirm('سيتم حذف جميع السجلات المحلية وإعادة 8 شاحنات فارغة. هل أنت متأكد؟')){db=defaults();persist()}}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();calcTrip();
+const requestedTruck=new URLSearchParams(location.search).get('truck');
+if(requestedTruck && db.trucks.some(t=>t.id===requestedTruck)){
+  showPage('trucks');
+  setTimeout(()=>document.getElementById('truck-'+requestedTruck)?.scrollIntoView({behavior:'smooth',block:'center'}),250);
+}
+</script></body></html>

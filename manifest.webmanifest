@@ -1,0 +1,11 @@
+{
+  "name": "إدارة الأسطول",
+  "short_name": "الأسطول",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101316",
+  "theme_color": "#101316",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": []
+}
